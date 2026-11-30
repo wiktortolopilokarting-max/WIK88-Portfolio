@@ -176,3 +176,9 @@ button{font:inherit}
 .quote-band--about{padding:64px 9%;margin:0}
 .quote-band--about .quote-kicker{display:inline-block;margin:0 0 8px;font-size:11px;line-height:1.4;letter-spacing:.18em}
 .quote-band--about blockquote{max-width:780px;margin:12px auto 0;font-size:clamp(28px,4.2vw,48px);line-height:1.18;letter-spacing:-.04em}
+
+/* Social profile links in the site footer */
+.social-links{display:flex;align-items:center;gap:10px}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:4px;color:var(--white);font:700 10px 'Manrope';letter-spacing:.08em;text-transform:uppercase;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.social-links a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+@media(max-width:760px){.social-links{flex-wrap:wrap}}
