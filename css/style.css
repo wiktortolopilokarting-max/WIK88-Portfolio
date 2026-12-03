@@ -182,3 +182,31 @@ button{font:inherit}
 .social-links a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:4px;color:var(--white);font:700 10px 'Manrope';letter-spacing:.08em;text-transform:uppercase;transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .social-links a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
 @media(max-width:760px){.social-links{flex-wrap:wrap}}
+
+
+/* Social reach snapshot and dated performance log */
+.social-performance{padding-top:88px;padding-bottom:88px}
+.social-snapshot-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px;background:var(--navy);border-radius:12px;color:white}
+.snapshot-label{display:block;margin-bottom:7px;color:#8fa4bf;font-size:8px;font-weight:800;letter-spacing:1.6px}
+.social-snapshot-head strong{font:700 14px 'Manrope';letter-spacing:.08em}
+.social-stats{margin:14px 0}
+.social-stats .stat{border-radius:10px}
+.social-average{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 34px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.social-average strong{color:var(--blue);font:800 42px 'Manrope';letter-spacing:-.06em}
+.social-average span{font:700 14px 'Manrope'}
+.social-average small{flex-basis:100%;color:var(--steel);font-size:10px}
+.social-video-list{border-top:1px solid var(--line)}
+.social-video-row{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:9px 18px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.social-video-row div:first-child{display:flex;flex-direction:column;gap:5px}
+.social-video-row div:first-child span{color:var(--blue);font-size:8px;font-weight:800;letter-spacing:1.4px}
+.social-video-row div:first-child strong{font:700 12px 'Manrope'}
+.social-video-row>b{text-align:right;font:800 15px 'Manrope';font-variant-numeric:tabular-nums}
+.view-track{grid-column:1/-1;height:5px;background:#e5edf6;border-radius:20px;overflow:hidden}
+.view-track i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
+.social-history{padding-top:78px;padding-bottom:78px}
+@media(max-width:600px){
+ .social-snapshot-head{align-items:flex-start;flex-direction:column}
+ .social-stats{grid-template-columns:1fr 1fr}
+ .social-average strong{font-size:36px}
+ .social-video-row{gap:8px 12px}
+}
