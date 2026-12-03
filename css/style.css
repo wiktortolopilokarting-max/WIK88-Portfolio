@@ -210,3 +210,13 @@ button{font:inherit}
  .social-average strong{font-size:36px}
  .social-video-row{gap:8px 12px}
 }
+
+
+/* Highlight the account's current most-viewed TikTok post */
+.top-video-highlight{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:24px 0;padding:24px 26px;background:#eaf1f8;border-left:4px solid var(--blue);border-radius:8px}
+.top-video-highlight>div:first-child>strong{display:block;color:var(--navy);font:700 17px 'Manrope'}
+.top-video-highlight p{margin-top:7px;color:var(--muted);font-size:11px}
+.top-video-views{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}
+.top-video-views strong{color:var(--blue);font:800 36px 'Manrope';letter-spacing:-.05em}
+.top-video-views span{color:var(--steel);font-size:8px;font-weight:800;letter-spacing:1.6px}
+@media(max-width:520px){.top-video-highlight{align-items:flex-start;flex-direction:column}.top-video-views{align-items:flex-start}}
