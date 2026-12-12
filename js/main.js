@@ -135,7 +135,18 @@ function enterPortfolio(device){
 }
 confirmButton.addEventListener('click',()=>{if(selectedDevice)enterPortfolio(selectedDevice)});
 welcome.querySelector('.device-skip').addEventListener('click',()=>enterPortfolio(suggested));
-if(storedChoice!=='desktop'&&storedChoice!=='mobile')requestAnimationFrame(()=>welcome.classList.add('is-open'));
+
+/* Short cinematic intro before the device selector; intentionally no brand mark/logo. */
+const raceIntro=document.createElement('div');raceIntro.className='race-intro';raceIntro.setAttribute('aria-label','Portfolio loading');
+raceIntro.innerHTML='<div class="race-intro-inner"><p class="race-intro-kicker">RACING DRIVER PORTFOLIO</p><h1 class="race-intro-name">Wiktor Tołopiło</h1><p class="race-intro-sub">POLAND&nbsp; / &nbsp;MOTORSPORT&nbsp; / &nbsp;DRIVER DEVELOPMENT</p><div class="race-intro-track"><span></span></div><p class="race-intro-status">PREPARING YOUR EXPERIENCE</p></div>';
+document.body.appendChild(raceIntro);
+const finishIntro=()=>{
+  raceIntro.classList.add('is-leaving');
+  setTimeout(()=>raceIntro.remove(),600);
+  if(storedChoice!=='desktop'&&storedChoice!=='mobile')setTimeout(()=>welcome.classList.add('is-open'),420);
+};
+if(reduceMotion)setTimeout(finishIntro,250);else setTimeout(finishIntro,1900);
+
 
 /* Copy email with a success check and toast. */
 document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{
