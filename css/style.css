@@ -303,3 +303,23 @@ img.is-loaded{animation:imageReveal .55s ease both}
 .button:hover:after{transform:scale(1);opacity:1}
 .media-grid:hover .media-tile:first-child{transform:translateY(-5px) rotate(-.6deg)}
 .media-grid:hover .media-tile:last-child{transform:translateY(5px) rotate(.6deg)}
+
+
+/* Cinematic racing-style page entrance — typography only, no WT logo. */
+.race-intro{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;overflow:hidden;background:#030914;color:#fff;opacity:1;visibility:visible}
+.race-intro:before,.race-intro:after{content:"";position:absolute;inset:-30%;pointer-events:none}
+.race-intro:before{background:linear-gradient(112deg,transparent 35%,rgba(18,102,232,.08) 43%,rgba(85,199,255,.62) 49%,rgba(18,102,232,.18) 53%,transparent 61%);transform:translateX(-70%);animation:raceLightSweep 1.35s cubic-bezier(.2,.7,.2,1) .15s forwards}
+.race-intro:after{background:radial-gradient(ellipse at 50% 52%,rgba(18,102,232,.24),transparent 48%);opacity:0;animation:raceGlow .9s ease .4s forwards}
+.race-intro-inner{position:relative;z-index:1;width:min(760px,calc(100% - 44px));text-align:center;opacity:0;transform:translateY(16px);animation:raceTextIn .65s ease .3s forwards}
+.race-intro-kicker{font:800 9px 'Manrope',sans-serif;letter-spacing:4px;color:#67cfff}
+.race-intro-name{margin:18px 0 10px;font:800 clamp(30px,7vw,68px)/.98 'Manrope',sans-serif;letter-spacing:-.065em;text-transform:uppercase}
+.race-intro-sub{font:600 9px 'Manrope',sans-serif;letter-spacing:3px;color:#9eb4d0}
+.race-intro-track{position:relative;width:min(260px,70%);height:2px;margin:34px auto 0;overflow:hidden;background:rgba(255,255,255,.16)}
+.race-intro-track span{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#1266e8,#72d7ff);animation:raceProgress 1.35s cubic-bezier(.3,.7,.2,1) .2s forwards;box-shadow:0 0 14px #55c7ff}
+.race-intro-status{margin-top:13px;font:700 8px 'Manrope',sans-serif;letter-spacing:2px;color:#8da7c6}
+.race-intro.is-leaving{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+@keyframes raceLightSweep{to{transform:translateX(70%)}}
+@keyframes raceGlow{to{opacity:1}}
+@keyframes raceTextIn{to{opacity:1;transform:none}}
+@keyframes raceProgress{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.race-intro:before,.race-intro:after,.race-intro-inner,.race-intro-track span{animation:none}.race-intro-inner{opacity:1;transform:none}.race-intro-track span{transform:scaleX(1)}}
