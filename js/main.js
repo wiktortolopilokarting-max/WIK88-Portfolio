@@ -167,3 +167,17 @@ if(resultFilter){
     setTimeout(()=>{resultFilter.value='';applyFilter();clearResultFilter.classList.remove('is-clearing');resultFilter.focus()},180);
   });
 }
+
+/* CTA label state swap: the action stays the same, the invitation gets more direct. */
+const ctaLabels=new Map([['career.html','Explore the journey'],['contact.html','Let’s connect'],['goals.html','See the next step'],['partners.html','Explore partnerships']]);
+document.querySelectorAll('a.button').forEach(link=>{
+  const href=link.getAttribute('href')||'';const key=href.split('/').pop();const replacement=ctaLabels.get(key);
+  if(!replacement)return;
+  const textNode=[...link.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.nodeValue.trim());
+  if(!textNode)return;
+  const original=textNode.nodeValue;
+  link.addEventListener('pointerenter',()=>{textNode.nodeValue=' '+replacement+' '});
+  link.addEventListener('pointerleave',()=>{textNode.nodeValue=original});
+  link.addEventListener('focus',()=>{textNode.nodeValue=' '+replacement+' '});
+  link.addEventListener('blur',()=>{textNode.nodeValue=original});
+});
