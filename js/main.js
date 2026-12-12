@@ -148,3 +148,22 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{
   });
   link.parentNode.appendChild(copy);
 });
+
+/* Search across the results tables; clear dissolves away and no-match feedback shakes. */
+const resultFilter=document.getElementById('resultFilter');
+const clearResultFilter=document.getElementById('clearResultFilter');
+const resultFilterNote=document.getElementById('resultFilterNote');
+if(resultFilter){
+  const rows=[...document.querySelectorAll('.result-table tbody tr')];
+  const applyFilter=()=>{
+    const query=resultFilter.value.trim().toLowerCase();let shown=0;
+    rows.forEach(row=>{const match=row.textContent.toLowerCase().includes(query);row.hidden=!match;if(match)shown++});
+    if(resultFilterNote){resultFilterNote.textContent=query?(shown?shown+' matching result row(s).':'No matching results — try another term.'):'Filter the results tables by car, series or circuit.';resultFilterNote.classList.toggle('is-empty',!!query&&!shown)}
+    resultFilter.parentElement.classList.toggle('is-error',!!query&&!shown);
+  };
+  resultFilter.addEventListener('input',applyFilter);
+  clearResultFilter?.addEventListener('click',()=>{
+    clearResultFilter.classList.add('is-clearing');
+    setTimeout(()=>{resultFilter.value='';applyFilter();clearResultFilter.classList.remove('is-clearing');resultFilter.focus()},180);
+  });
+}
